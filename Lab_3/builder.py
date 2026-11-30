@@ -12,13 +12,13 @@ class PizzaBuilder:
         self.pizza = Pizza()
 
     def build_dough(self):
-        raise NotImplementedError
+        pass
 
     def build_sauce(self):
-        raise NotImplementedError
+        pass
 
     def build_topping(self):
-        raise NotImplementedError
+        pass
 
     def get_result(self):
         return self.pizza
