@@ -34,20 +34,19 @@ Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)
 session = Session()
 
-# Create
-category1 = Category(name="Accessories")
-category2 = Category(name="Electronics")
+category1 = Category(name="Exterior")
+category2 = Category(name="Lighting")
 
-product1 = Product(name="Floor mats", price=3000, category=category1)
-product2 = Product(name="Dash camera", price=6000, category=category1)
-product3 = Product(name="Battery", price=8000, category=category2)
+product1 = Product(name="Front bumper", price=25000, category=category1)
+product2 = Product(name="Side mirror", price=12000, category=category1)
+product3 = Product(name="Fog lights", price=8000, category=category1)
+product4 = Product(name="Headlights", price=45000, category=category2)
 
-session.add_all([category1, category2, product1, product2, product3])
+session.add_all([category1, category2, product1, product2, product3, product4])
 session.commit()
 
 print("CREATE: categories and products created")
 
-# Read
 print("\nREAD:")
 
 for category in [category1, category2]:
@@ -56,15 +55,13 @@ for category in [category1, category2]:
     for product in products:
         print(product.name, product.price)
 
-# Update
 print("\nUPDATE:")
 
-product2.category = category2
+product3.category = category2
 session.commit()
 
-print(product2.name, "->", product2.category.name)
+print(product3.name, "->", product3.category.name)
 
-# Delete
 print("\nDELETE:")
 
 category_id = category1.id
